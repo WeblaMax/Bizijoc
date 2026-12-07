@@ -221,6 +221,8 @@ a { color: inherit; }
 .about { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(24px, 6vw, 80px); align-items: center; }
 .about__art { position: relative; max-width: 340px; width: 100%; justify-self: center; }
 .about__tile { width: 100%; height: auto; transform: rotate(-4deg); filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55)); }
+.about__cta { font-weight: 700; color: var(--text); }
+.about__sign { font: 400 1.6rem 'Courgette', cursive; color: var(--yellow); margin-top: 4px; }
 .about__stats { list-style: none; margin: 26px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; }
 .about__stats li { background: var(--surface); border-radius: 18px; padding: 12px 20px; display: grid; box-shadow: var(--shadow), inset 0 0 0 1px var(--line); }
 .about__stats strong { font: 700 1.7rem var(--font-title); color: var(--green); line-height: 1.1; }
