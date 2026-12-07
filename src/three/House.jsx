@@ -129,16 +129,24 @@ function buildPieces() {
 let piecesCache
 const getPieces = () => (piecesCache ??= buildPieces())
 
-/** ușa: vopsită, întredeschisă pe balamale, cu mâner metalic */
+/** ușa: vopsită, întredeschisă pe balamale, cu mâner metalic.
+ *  Stă în fața ramei (nu o mai intersectează când se deschide), cu balamaua pe muchia interioară a ramei. */
+const FRAME_D = 0.035
+const DOOR_T = 0.04
 function Door() {
-  const geo = useMemo(() => cut(arch(DOOR_W - 0.01, DOOR_H - 0.01), 0.04), [])
+  const geo = useMemo(() => cut(arch(DOOR_W, DOOR_H), DOOR_T), [])
   const mat = useMemo(() => [paintedMaterial(BRAND.blue), burntMaterial()], [])
+  const metal = useMemo(() => new THREE.MeshStandardMaterial({ color: '#c9c9c9', metalness: 0.8, roughness: 0.3 }), [])
   return (
-    <group position={[-DOOR_W, 0.005, D / 2 + E]} rotation={[0, -1.05, 0]}>
+    <group position={[-DOOR_W, 0.005, D / 2 + E + FRAME_D + E]} rotation={[0, -1.05, 0]}>
       <mesh geometry={geo} material={mat} position={[DOOR_W, 0, 0]} />
-      <mesh position={[2 * DOOR_W - 0.09, 0.42, 0.06]}>
+      {[0.14, 0.52].map((y) => (
+        <mesh key={y} material={metal} position={[0.012, y, DOOR_T + 0.004]}>
+          <boxGeometry args={[0.05, 0.1, 0.006]} />
+        </mesh>
+      ))}
+      <mesh material={metal} position={[2 * DOOR_W - 0.09, 0.42, DOOR_T + 0.025]}>
         <sphereGeometry args={[0.035, 16, 12]} />
-        <meshStandardMaterial color="#c9c9c9" metalness={0.8} roughness={0.3} />
       </mesh>
     </group>
   )
